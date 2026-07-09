@@ -1,35 +1,35 @@
-# IoT Telemetry & Monitoring System
+# End-to-End IoT Telemetry & Monitoring System
 
-## Overview
-This repository contains the software architecture for an end-to-end IoT telemetry and monitoring system, developed as part of a Pre-internship engineering project. The system is designed to ingest, process, store, and visualize sensor data (temperature and humidity) using a hybrid cloud-local approach, providing real-time alerting and on-demand mobile interrogation.
+##  Overview
+This repository contains the software architecture for a comprehensive, hybrid IoT telemetry and monitoring system, developed as part of an engineering pre-internship project at **BEIA Consult International**. 
 
-## System Architecture
+The system is designed to acquire real-world sensor data, process it through a containerized local and cloud pipeline, secure it using a custom blockchain ledger, and visualize it through interactive mobile and web dashboards.
 
-The current data pipeline consists of the following integrated components:
-* **Data Generation:** A Python script currently simulating sensor data (acting as a placeholder for a physical sensor node).
-* **Message Broker:** An MQTT broker responsible for transmitting the JSON payloads.
-* **Data Pipeline:** **Node-RED** processes the incoming MQTT streams, parses the data, and splits the flow for cloud and local storage.
-* **Cloud Visualization & Alerting:** **InfluxDB** stores time-series data in the cloud, while a **Grafana** dashboard provides real-time visualization and an automated alerting system (e.g., triggering alerts when temperatures exceed predefined thresholds).
-* **Local Storage Backup:** A local **MySQL** database (managed via XAMPP) acts as a secure local repository for all telemetry data.
-* **Mobile Interface:** A **Telegram Chatbot** built with Python (`pyTelegramBotAPI`). The bot securely queries the local MySQL database on-demand and returns the latest sensor metrics directly to a mobile device.
+##  Key Features & Architecture
+* **Hardware Integration:** Utilizes a physical, enterprise-grade Libelium Smart Agriculture sensor node (BME280) publishing temperature and humidity data via **MQTT** while honoring deep-sleep cycles.
+* **Hybrid Data Pipeline:** Employs **Node-RED** (Dockerized) to parse hardware JSON payloads, routing data simultaneously to a time-series cloud database (**InfluxDB**) and a local relational database (**MySQL/XAMPP**).
+* **Real-Time Alerting:** Professional **Grafana** dashboards with proactive monitoring rules (e.g., instant zero-delay alerts for temperatures > 30°C).
+* **Blockchain Security & Immutability:** A custom Python cryptographic ledger (`blockchain.py`) that hashes incoming payloads (SHA-256) and strictly validates historical chains to prevent data tampering.
+* **Network Resilience:** Implemented a Store-and-Forward auto-sync mechanism that buffers data locally during network outages and automatically pushes it to the cloud upon reconnection.
+* **Interactive UIs:** * A containerized **Telegram Bot** providing on-demand database querying from any mobile device.
+  * A responsive **Streamlit Mobile App** acting as a local Full-Stack dashboard for live metric visualization.
+* **Automated Orchestration:** A master batch script (`start_proiect.bat`) that handles the synchronous startup of the local database, VS Code, Docker microservices, and the Streamlit web server in a single click.
 
-## Prerequisites
+##  Technology Stack
+* **IoT & Protocols:** Libelium Waspmote, BME280, MQTT
+* **Data Processing & Orchestration:** Node-RED, Docker
+* **Databases:** MySQL (Local Storage), InfluxDB (Cloud Time-Series)
+* **Visualization & UI:** Grafana, Streamlit, Telegram Bot API
+* **Backend Language:** Python (Pandas, Hashlib, mysql-connector)
 
-To run this project locally, you need the following installed:
-* [Python 3.x](https://www.python.org/)
-* [Node-RED](https://nodered.org/)
-* [XAMPP](https://www.apachefriends.org/) (for MySQL)
-* An active Telegram account (to interact with the Bot)
-
-## Installation & Setup
-
-### 1. Database Setup
-1. Start the MySQL module from the XAMPP Control Panel.
-2. Create a database named `prepractica`.
-3. Create a table named `senzori` with columns: `id` (Auto Increment), `temperatura`, and `umiditate`.
-
-### 2. Python Environment & Telegram Bot
-1. Clone this repository.
-2. Install the required Python dependencies:
+##  How to Run the Ecosystem locally
+1. Ensure **Docker Desktop** and **XAMPP** (MySQL) are installed on your machine.
+2. Clone this repository:
    ```bash
-   pip install pyTelegramBotAPI mysql-connector-python python-dotenv
+   git clone [https://github.com/alexandra309/Pre-internship-project.git](https://github.com/alexandra309/Pre-internship-project.git)
+Set up your environmental variables by renaming .env.example.txt to .env and adding your database password and Telegram API token.
+
+Run the master orchestration script to start the entire ecosystem automatically:
+./start_proiect.bat
+
+Access the Streamlit dashboard on your local network via the Network URL generated in the terminal, or interact with the Telegram bot using the /status command.
