@@ -1,0 +1,22 @@
+# --- SECURITATE ---
+# Ascunde fișierul care conține TELEGRAM_TOKEN și DB_PASSWORD
+.env
+
+# --- STOCARE LOCALĂ ---
+# Evită încărcarea bazei de date de test și a fișierelor generate local
+Alexandra_Dumitru_Local_Storage/
+buffer_offline.json
+
+# --- MEDII VIRTUALE ȘI DEPENDENȚE PYTHON ---
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# --- MEDII DE DEZVOLTARE ---
+# Ascunde setările specifice editorului tău VS Code
+.vscode/
+
+tempCodeRunnerFile.py
